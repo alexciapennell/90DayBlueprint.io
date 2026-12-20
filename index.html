@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Day Sr. APP Lead Transformation Blueprint for Duo Health</title>
+
+  <!-- Google Fonts: Montserrat (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Duo Health Official Brand Palette */
+      --bg: #F4F3F0;
+      --card: #FFFFFF;
+      --border: #E2DFD9;
+      --ink: #121617;
+      --ink-mid: #1D2628;
+      --charcoal: #22282A;
+      --slate: #525B5E;
+      --teal: #008E89;
+      --teal-mid: #41928F;
+      --teal-soft: #E6F6F5;
+      --aqua: #23DEC8;
+      --aqua-soft: #6ADDCD;
+      --coral: #E7845E;
+      --coral-soft: #FDF1EC;
+      --vermilion: #E34930;
+      --ai-bg: #EEF6FF;
+      --ai-border: #3B82F6;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --high: #B91C1C;
+      --high-bg: #FEE2E2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+      padding: 0 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .heading-font {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    button { font-family: inherit; }
+
+    /* =====================================================================
+       1. STICKY TOP NAVIGATION BAR (Clean jump links only)
+    ===================================================================== */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 22px;
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(18, 22, 23, 0.05);
+    }
+
+    .sticky-nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       2. EXECUTIVE HERO HEADER
+    ===================================================================== */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(35, 222, 200, 0.16) 0%, rgba(0, 142, 137, 0.08) 32%, transparent 62%),
+        linear-gradient(135deg, var(--ink) 0%, var(--ink-mid) 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 30px 32px 24px;
+      box-shadow: 0 12px 30px rgba(18, 22, 23, 0.18);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--aqua) 0%, var(--teal) 48%, var(--coral) 75%, var(--vermilion) 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      max-width: 780px;
+    }
+
+    .btn-print {
+      font-family: 'Montserrat', sans-serif;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--aqua);
+      color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-meta {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13.2px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.55;
+    }
+
+    .hero-meta strong {
+      color: var(--aqua);
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       3. THREE CLICKABLE EXECUTIVE IMPACT CARDS
+    ===================================================================== */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 10px rgba(18, 22, 23, 0.04);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .value-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(18, 22, 23, 0.09);
+    }
+
+    .value-card.coral-top { border-top-color: var(--coral); }
+    .value-card.ink-top { border-top-color: var(--ink); }
+
+    .value-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .value-card.coral-top .value-kicker { color: var(--vermilion); }
+    .value-card.ink-top .value-kicker { color: var(--ink); }
+
+    .value-card p {
+      font-size: 13.2px;
+      color: var(--charcoal);
+      line-height: 1.55;
+    }
+
+    .value-link-hint {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .value-card.coral-top .value-link-hint { color: var(--vermilion); }
+    .value-card.ink-top .value-link-hint { color: var(--ink); }
+
+    /* =====================================================================
+       SHARED CARD CONTAINER
+    ===================================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(18, 22, 23, 0.04);
+      scroll-margin-top: 72px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .phase-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .hint-text {
+      font-size: 12.6px;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+
+    /* =====================================================================
+       4. INTERACTIVE 90-DAY VISUAL TIMELINE (6 MILESTONES)
+    ===================================================================== */
+    .timeline-phases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .timeline-phases {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tl-phase-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tl-phase-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .tl-phase-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .tl-phase-btn .tl-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .tl-phase-btn.active .tl-kicker { color: var(--aqua); }
+
+    .tl-phase-btn .tl-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .milestone-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .milestone-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 7px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .milestone-btn:hover, .milestone-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      transform: translateY(-1px);
+    }
+
+    .milestone-day {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .milestone-btn.active .milestone-day { background: var(--teal); }
+
+    .milestone-label {
+      display: block;
+      font-size: 11.4px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.28;
+    }
+
+    .milestone-detail-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      background: var(--bg);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      font-size: 13.2px;
+      color: var(--charcoal);
+    }
+
+    @media (max-width: 820px) {
+      .milestone-track { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .milestone-track { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* =====================================================================
+       5. DAY 1-14 ENABLERS (GIVE / GET CHECKLIST)
+    ===================================================================== */
+    .enabler-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .enabler-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .enabler-col h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--teal);
+    }
+
+    .enabler-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .enabler-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    .enabler-list input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--teal);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .enabler-list input:checked + span {
+      text-decoration: line-through;
+      color: #7A8588;
+    }
+
+    /* =====================================================================
+       6. 90-DAY PHASE EXPLORER CONTROLS & WORKSTREAMS
+    ===================================================================== */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif;
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--teal); color: var(--ink); }
+    .tab-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      font-family: 'Montserrat', sans-serif;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+    .ai-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch { position: relative; display: inline-block; width: 38px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #C7C4BE; transition: 0.2s; border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px;
+      background-color: white; transition: 0.2s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--teal); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* AI Privacy Guardrail Banner */
+    .governance-banner {
+      display: none;
+      background: var(--ai-bg);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-left: 4px solid var(--ai-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 12.9px;
+      color: #1E3A8A;
+    }
+
+    body.show-ai .governance-banner { display: block; }
+
+    .workstream-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .workstream-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ws-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 17px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ws-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(0, 142, 137, 0.08);
+    }
+
+    .ws-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .ws-header h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+
+    .ws-toggle-icon {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ws-short { font-size: 13.2px; color: var(--slate); margin-top: 3px; }
+
+    .ws-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .ws-card.open .ws-details { display: block; }
+    .ws-details ul { margin: 6px 0 10px 18px; color: var(--charcoal); }
+    .ws-details li { margin-bottom: 4px; }
+
+    .partner-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+    .chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11.4px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .output-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .ai-callout {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--ai-bg);
+      border-left: 3px solid var(--ai-border);
+      border-radius: 6px;
+      font-size: 12.6px;
+      color: #1E3A8A;
+    }
+
+    body.show-ai .ai-callout { display: block; }
+
+    /* =====================================================================
+       7. 80/20 PLAYBOOK ARCHITECTURE & 3-STEP ESCALATION PATHWAY
+    ===================================================================== */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .arch-layout {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .donut-wrap {
+      flex: 0 0 150px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .arch-tabs {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arch-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .arch-btn.active-core {
+      background: #ECEFED;
+      border-color: var(--ink);
+    }
+
+    .arch-btn.active-mod {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    .arch-btn h4 { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .arch-btn p { font-size: 12.5px; color: var(--slate); }
+
+    .pathway-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn:hover { border-color: var(--coral); }
+    .step-btn.active {
+      border-color: var(--vermilion);
+      background: var(--coral-soft);
+    }
+
+    .step-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pathway-detail {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--vermilion);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+
+    .pathway-outcome {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 12.7px;
+      color: #14532D;
+    }
+
+    /* =====================================================================
+       8. INTERACTIVE APP TOOL PREVIEWS (LIVE SAMPLES)
+    ===================================================================== */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      scroll-margin-top: 72px;
+    }
+
+    .progress-wrap { margin: 10px 0 14px; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 12.5px; font-weight: 600; color: var(--slate); margin-bottom: 6px;
+    }
+    .progress-bar-bg { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--aqua) 100%);
+      transition: width 0.25s ease;
+    }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .checklist label {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px;
+      border: 1px solid var(--border); border-radius: 8px; font-size: 13.1px; cursor: pointer;
+      background: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+    .checklist label:hover { background: var(--bg); }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px; accent-color: var(--teal); width: 16px; height: 16px; cursor: pointer;
+    }
+    .checklist input:checked + span { text-decoration: line-through; color: #7A8588; }
+
+    .scenario-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
+      padding: 13px 14px; font-size: 13.2px; margin-bottom: 11px;
+    }
+    .scenario-options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 12.9px; color: var(--charcoal);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .opt-btn.selected-correct { border-color: var(--success); background: var(--success-bg); color: #14532D; font-weight: 600; }
+    .opt-btn.selected-wrong { border-color: var(--warn); background: var(--warn-bg); color: #78350F; }
+    .feedback-box {
+      display: none; margin-top: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12.9px;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: var(--success-bg); border-left: 4px solid var(--success); color: #14532D; }
+    .feedback-box.review { background: var(--warn-bg); border-left: 4px solid var(--warn); color: #78350F; }
+
+    .mockup-caption {
+      margin-top: 10px;
+      font-size: 11.7px;
+      font-style: italic;
+      color: var(--slate);
+    }
+
+    /* =====================================================================
+       9 & 10. TABLES & FILTER PILLS
+    ===================================================================== */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .pill {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--slate);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--teal); color: var(--ink); }
+    .pill.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.1px; }
+    th {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    td { padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #FAF9F7; }
+
+    .target-pill {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 11.8px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-top: 4px;
+    }
+
+    .impact-badge {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .impact-high { background: var(--high-bg); color: var(--high); }
+    .impact-med { background: var(--warn-bg); color: var(--warn); }
+    .impact-low { background: var(--teal-soft); color: var(--teal); }
+
+    /* =====================================================================
+       11. BEYOND DAY 90: DAYS 91-180 HORIZON
+    ===================================================================== */
+    .horizon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .horizon-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .horizon-card:hover { border-color: var(--teal); background: #FFFFFF; }
+
+    .horizon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .horizon-card h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .horizon-card p { font-size: 13px; color: var(--slate); }
+
+    .horizon-extra {
+      display: none;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.6px;
+      color: var(--ink);
+    }
+
+    .horizon-card.open .horizon-extra { display: block; }
+
+    /* =====================================================================
+       12. PROPOSAL DISCLAIMER & FOOTER
+    ===================================================================== */
+    .disclaimer-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(18, 22, 23, 0.03);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    .disclaimer-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--coral);
+    }
+
+    .disclaimer-box strong {
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       PRINT / SAVE PDF STYLES
+    ===================================================================== */
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .sticky-nav, .btn-print, .controls-bar, .filter-pills, .ws-toggle-icon, .hint-text, .value-link-hint { display: none !important; }
+      .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .ws-details, .horizon-extra, .ai-callout, .governance-banner { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="show-ai">
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR (Clean jump links only)
+  ===================================================================== -->
+  <nav class="sticky-nav" aria-label="Blueprint Sections">
+    <div class="sticky-nav-inner">
+      <div class="nav-links">
+        <a href="#roadmap-glance">Timeline</a>
+        <a href="#enablers">Day 1–14 Enablers</a>
+        <a href="#plan-90">90-Day Plan</a>
+        <a href="#architecture">80/20 &amp; Escalation</a>
+        <a href="#live-tools">Live Samples</a>
+        <a href="#kpi-section">KPIs &amp; Targets</a>
+        <a href="#risks">Risks</a>
+        <a href="#horizon">Days 91–180</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+
+    <!-- ===================================================================
+         2. EXECUTIVE HERO HEADER
+    =================================================================== -->
+    <header class="hero">
+      <div class="hero-top">
+        <h1>90-Day Sr. APP Lead Transformation Blueprint for Duo Health</h1>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <div class="hero-meta">
+        <strong>Purpose:</strong> Uniform Multi-State Onboarding, Interactive Training, Value-Based Care Documentation Integrity, Centralized Intake Alignment &amp; Hospitalization-Prevention Workflows
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         3. THREE CLICKABLE EXECUTIVE IMPACT CARDS
+    =================================================================== -->
+    <section class="value-grid" aria-label="Executive Impact Pillars">
+      <div class="value-card coral-top" onclick="jumpToKPI('onboarding')">
+        <div>
+          <div class="value-kicker">APP ENABLEMENT &amp; EXPERIENCE</div>
+          <p>Standardized onboarding, preceptor mentorship, and streamlined EMR templates accelerate APP readiness, reduce daily friction, and foster long-term clinical leadership.</p>
+        </div>
+        <span class="value-link-hint">Filter Onboarding KPIs &rarr;</span>
+      </div>
+
+      <div class="value-card" onclick="jumpToKPI('vbc')">
+        <div>
+          <div class="value-kicker">VBC QUALITY &amp; DOCUMENTATION</div>
+          <p>Co-designed CKD/ESRD templates and smart phrases make compliant charting effortless—driving accurate risk capture and consistent quality measure attainment across the APP team.</p>
+        </div>
+        <span class="value-link-hint">Filter VBC KPIs &rarr;</span>
+      </div>
+
+      <div class="value-card ink-top" onclick="jumpToKPI('escalation')">
+        <div>
+          <div class="value-kicker">CLINICAL OUTCOMES &amp; CONTINUITY</div>
+          <p>Clinically governed escalation pathways and seamless care handoffs enable early intervention—keeping medically complex patients stable and out of the hospital.</p>
+        </div>
+        <span class="value-link-hint">Filter Escalation KPIs &rarr;</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. 90-DAY EXECUTIVE ROADMAP AT A GLANCE (INTERACTIVE TIMELINE)
+    =================================================================== -->
+    <section id="roadmap-glance" class="card">
+      <div class="card-header">
+        <h2>90-Day Executive Roadmap at a Glance</h2>
+        <span class="phase-tag">Interactive Timeline</span>
+      </div>
+      <p class="hint-text">Click any phase below to jump straight into its workstreams, or click a milestone marker to inspect the target deliverable.</p>
+
+      <div class="timeline-phases">
+        <button class="tl-phase-btn active" id="tl-phase1" onclick="jumpToPhase('phase1')">
+          <div class="tl-kicker">Phase 1 &bull; Days 1–30</div>
+          <div class="tl-title">Discovery &amp; Current-State Diagnostic</div>
+        </button>
+        <button class="tl-phase-btn" id="tl-phase2" onclick="jumpToPhase('phase2')">
+          <div class="tl-kicker">Phase 2 &bull; Days 31–60</div>
+          <div class="tl-title">Co-Design &amp; Controlled Pilot</div>
+        </button>
+        <button class="tl-phase-btn" id="tl-phase3" onclick="jumpToPhase('phase3')">
+          <div class="tl-kicker">Phase 3 &bull; Days 61–90</div>
+          <div class="tl-title">Pilot, Coach &amp; Refine for Scale</div>
+        </button>
+      </div>
+
+      <div class="milestone-track">
+        <button class="milestone-btn active" onclick="showMilestone(0, this)">
+          <span class="milestone-day">Day 14</span>
+          <span class="milestone-label">Access &amp; Alignment</span>
+        </button>
+        <button class="milestone-btn" onclick="showMilestone(1, this)">
+          <span class="milestone-day">Day 30</span>
+          <span class="milestone-label">Baseline Diagnostic Readout</span>
+        </button>
+        <button class="milestone-btn" onclick="showMilestone(2, this)">
+          <span class="milestone-day">Day 45</span>
+          <span class="milestone-label">Validated Clinical Toolkit</span>
+        </button>
+        <button class="milestone-btn" onclick="showMilestone(3, this)">
+          <span class="milestone-day">Day 60</span>
+          <span class="milestone-label">Controlled Cohort Pilot</span>
+        </button>
+        <button class="milestone-btn" onclick="showMilestone(4, this)">
+          <span class="milestone-day">Day 75</span>
+          <span class="milestone-label">Mid-Pilot Coaching &amp; Calibration</span>
+        </button>
+        <button class="milestone-btn" onclick="showMilestone(5, this)">
+          <span class="milestone-day">Day 90</span>
+          <span class="milestone-label">Enterprise Scale-Up Blueprint</span>
+        </button>
+      </div>
+      <div id="milestoneDetail" class="milestone-detail-box">
+        <strong>Day 14 — Access &amp; Alignment:</strong> Initiate EMR sandbox/LMS access; complete listening sessions with Market Presidents, IT, Analytics, Intake, and frontline APPs; align on top executive guardrails.
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. DAY 1-14 ENABLERS: INTERACTIVE GIVE / GET CHECKLIST
+    =================================================================== -->
+    <section id="enablers" class="card">
+      <div class="card-header">
+        <h2>Day 1–14 Enablers: What I Need to Hit the Ground Running</h2>
+        <span class="phase-tag">Interactive Give / Get Checklist</span>
+      </div>
+      <p class="hint-text">Check off readiness items below to simulate Day 1–14 executive and operational onboarding alignment (<strong id="enablerCount">0 of 9 aligned</strong>).</p>
+      <div class="enabler-grid">
+        <div class="enabler-col">
+          <h3>Access &amp; Systems</h3>
+          <ul class="enabler-list">
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>Read-only EMR sandbox &amp; existing template library</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>LMS admin/viewer access to audit current modules</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>De-identified sample chart pool &amp; intake/performance dashboards</span></label></li>
+          </ul>
+        </div>
+        <div class="enabler-col">
+          <h3>Key Introductions</h3>
+          <ul class="enabler-list">
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>Market Presidents, CMO/Medical Directors &amp; Clinical Ops leads</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>IT/EMR lead, Analytics, Centralized Intake &amp; Compliance/Coding contacts</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>2–3 tenured APPs and 2–3 recent hires across states</span></label></li>
+          </ul>
+        </div>
+        <div class="enabler-col">
+          <h3>Decision Guardrails</h3>
+          <ul class="enabler-list">
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>Confirm top 2 executive priorities for Quarter 1</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>Align on CMO clinical sign-off &amp; Phase 3 pilot cohort approval</span></label></li>
+            <li><label><input type="checkbox" class="enabler-chk" onchange="updateEnablers()" /><span>Confirm IT bandwidth for lightweight LMS authoring &amp; approved AI tools</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. 90-DAY INTERACTIVE PHASE EXPLORER
+    =================================================================== -->
+    <div id="plan-90" style="scroll-margin-top: 72px;">
+      <div class="controls-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tab-phase1" onclick="renderPhases('phase1', this)">Phase 1: Days 1–30 (Listen)</button>
+          <button class="tab-btn" id="tab-phase2" onclick="renderPhases('phase2', this)">Phase 2: Days 31–60 (Build)</button>
+          <button class="tab-btn" id="tab-phase3" onclick="renderPhases('phase3', this)">Phase 3: Days 61–90 (Pilot &amp; Scale)</button>
+          <button class="tab-btn" id="tab-all" onclick="renderPhases('all', this)">View Full 90 Days</button>
+        </div>
+
+        <div class="right-controls">
+          <button class="btn-ghost" onclick="toggleAllCards(true)">Expand All</button>
+          <button class="btn-ghost" onclick="toggleAllCards(false)">Collapse All</button>
+          <label class="ai-toggle-wrap" title="Toggle practical AI-assisted workflow examples">
+            <span>AI-Assisted Efficiency</span>
+            <span class="switch">
+              <input type="checkbox" id="aiToggle" checked onchange="toggleAI(this)" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- AI Privacy & Governance Guardrail -->
+      <div class="governance-banner">
+        <strong>AI &amp; Privacy Guardrail:</strong> All AI-assisted drafting, synthesis, and training accelerators noted below would operate strictly within Duo-approved, HIPAA-compliant tools using de-identified data—reducing administrative lift without compromising patient privacy or IT security.
+      </div>
+
+      <!-- Dynamic Phase Container -->
+      <div id="phaseContainer"></div>
+    </div>
+
+    <!-- ===================================================================
+         7. 80/20 MULTI-STATE PLAYBOOK ARCHITECTURE + ESCALATION PATHWAY
+    =================================================================== -->
+    <div id="architecture" class="split-grid" style="scroll-margin-top: 72px;">
+      <!-- Left Card: 80/20 Interactive Donut -->
+      <section class="card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:12px;">
+          <h2 style="font-size:16.5px;">80/20 Multi-State Playbook Architecture</h2>
+          <span class="phase-tag">Click to Inspect</span>
+        </div>
+        <div class="arch-layout">
+          <div class="donut-wrap">
+            <svg width="144" height="144" viewBox="0 0 144 144" aria-label="80/20 Standardized Model Chart">
+              <circle id="donut-core" cx="72" cy="72" r="54" fill="none" stroke="#121617" stroke-width="24"
+                      stroke-dasharray="271.4 67.9" stroke-dashoffset="0" transform="rotate(-90 72 72)"
+                      style="cursor:pointer; transition: all 0.25s ease;" onclick="selectArch('core')" />
+              <circle id="donut-mod" cx="72" cy="72" r="54" fill="none" stroke="#008E89" stroke-width="18" opacity="0.4"
+                      stroke-dasharray="67.9 271.4" stroke-dashoffset="-271.4" transform="rotate(-90 72 72)"
+                      style="cursor:pointer; transition: all 0.25s ease;" onclick="selectArch('mod')" />
+              <text id="donut-pct" x="72" y="68" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="23" font-weight="800" fill="#121617">80%</text>
+              <text id="donut-sub" x="72" y="86" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9.5" font-weight="600" fill="#525B5E">National Core</text>
+            </svg>
+          </div>
+          <div class="arch-tabs">
+            <button id="arch-core" class="arch-btn active-core" onclick="selectArch('core')">
+              <h4>80% — National Core Standard</h4>
+              <p>Uniform clinical escalation workflows, top 5 VBC note templates, EMR sandbox sims, centralized intake handoffs, and the 5-Gate Readiness Tracker.</p>
+            </button>
+            <button id="arch-mod" class="arch-btn" onclick="selectArch('mod')">
+              <h4>20% — Modular State Addendum</h4>
+              <p>State-specific scope of practice, prescriptive authority, collaborating physician rules, and local payer requirements—governed with CMO &amp; Compliance review.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Interactive 3-Step Red-Flag Escalation Pathway -->
+      <section class="card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:12px;">
+          <h2 style="font-size:16.5px;">Sample Red-Flag Escalation Pathway</h2>
+          <span class="phase-tag">Click Steps 1–3</span>
+        </div>
+        <div class="pathway-steps">
+          <button class="step-btn active" onclick="selectStep(0, this)">
+            <div class="step-num">Step 1</div>
+            <div class="step-title">Early Trigger</div>
+          </button>
+          <button class="step-btn" onclick="selectStep(1, this)">
+            <div class="step-num">Step 2</div>
+            <div class="step-title">Care-Team Sync</div>
+          </button>
+          <button class="step-btn" onclick="selectStep(2, this)">
+            <div class="step-num">Step 3</div>
+            <div class="step-title">Stabilize</div>
+          </button>
+        </div>
+        <div id="pathwayDetail" class="pathway-detail">
+          <strong>1. Early Trigger:</strong> Field APP identifies early fluid-overload red flags during a home visit (e.g., &ge;3–4 lb weight gain in 48h, mild dyspnea, or new pitting edema) with stable vitals.
+        </div>
+        <div class="pathway-outcome">
+          <strong>Outcome: Avoidable ED Visit Prevented &amp; VBC Note Complete</strong><br />
+          Standardized handoff documented via smart phrase—zero ambiguity across states.
+        </div>
+        <p class="mockup-caption">Illustrative mockup only; final clinical thresholds and escalation pathways require CMO / Medical Director review and sign-off.</p>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         8. LIVE INTERACTIVE APP TOOL PREVIEWS
+    =================================================================== -->
+    <h2 id="live-tools" class="section-title">
+      Interactive APP Tool Previews <span class="phase-tag">Live Samples</span>
+    </h2>
+    <div class="split-grid">
+      <!-- Sample 1: 5-Gate Onboarding Readiness Tracker -->
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 style="font-size:16px;">Sample 1: 5-Gate Onboarding Readiness Tracker</h2>
+        </div>
+        <p style="font-size:13px; color:var(--slate); margin-bottom:8px;">
+          Click the milestones below to preview a standardized multi-state sign-off rubric for new APPs and preceptors:
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>New-Hire Readiness Progress</span>
+            <span id="progressText">0 of 5 Complete (0%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" class="gate-chk" onchange="updateProgress()" /><span><strong>Gate 1 (Week 1):</strong> Day-1 Quick Start Guide, EMR sandbox login &amp; state scope addendum signed</span></label></li>
+          <li><label><input type="checkbox" class="gate-chk" onchange="updateProgress()" /><span><strong>Gate 2 (Week 2):</strong> Interactive EMR click-through sims completed for top 3 visit types</span></label></li>
+          <li><label><input type="checkbox" class="gate-chk" onchange="updateProgress()" /><span><strong>Gate 3 (Week 4):</strong> Shadow visits &amp; VBC documentation template accuracy check (peer-reviewed)</span></label></li>
+          <li><label><input type="checkbox" class="gate-chk" onchange="updateProgress()" /><span><strong>Gate 4 (Week 6):</strong> Clinical escalation &amp; hospitalization-prevention scenario sign-off</span></label></li>
+          <li><label><input type="checkbox" class="gate-chk" onchange="updateProgress()" /><span><strong>Gate 5 (Day 90):</strong> Independent panel sign-off, 90-day feedback check-in &amp; quality audit baseline</span></label></li>
+        </ul>
+      </div>
+
+      <!-- Sample 2: 60-Second Interactive Clinical Escalation Micro-Module -->
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <h2 style="font-size:16px;">Sample 2: 60-Second Escalation Micro-Module</h2>
+        </div>
+        <p style="font-size:13px; color:var(--slate); margin-bottom:10px;">
+          Example of pairing core training materials with a quick, practical decision check APPs can complete between visits:
+        </p>
+        <div class="scenario-box">
+          <strong>Scenario:</strong> During a home visit, a Stage 4 CKD patient with CHF reports a 4.5 lb weight gain over 48 hours, mild exertional dyspnea, and bilateral 2+ pitting edema. Vitals are stable (BP 138/84, SpO2 95% RA). What is the best first escalation step?
+        </div>
+        <div class="scenario-options">
+          <button class="opt-btn" onclick="checkScenario(this, false, 'Waiting for the next routine appointment risks rapid fluid overload and an avoidable ED admission.')">
+            A. Document findings and recheck at the next scheduled monthly visit.
+          </button>
+          <button class="opt-btn" onclick="checkScenario(this, true, 'Correct! Early diuretic/fluid-status coordination with the collaborating nephrologist and care navigator—plus a 24–48 hr RN follow-up—prevents avoidable hospitalizations while keeping documentation VBC-compliant.')">
+            B. Trigger the red-flag fluid-overload pathway: coordinate same-day with collaborating nephrologist/RN care team, adjust plan per protocol, and schedule 24–48 hr follow-up.
+          </button>
+          <button class="opt-btn" onclick="checkScenario(this, false, 'With stable vitals and SpO2 95% on room air, immediate ED transfer may be avoidable if the clinical escalation pathway can stabilize the patient safely at home.')">
+            C. Send the patient directly to the ED without contacting the collaborating care team.
+          </button>
+        </div>
+        <div id="scenarioFeedback" class="feedback-box"></div>
+        <p class="mockup-caption">Illustrative mockup only; final clinical thresholds and escalation pathways would be governed by Duo Health medical leadership.</p>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         9. IMMEDIATE QUICK WINS, KPIs & ILLUSTRATIVE TARGETS (FILTERABLE)
+    =================================================================== -->
+    <section id="kpi-section" class="card">
+      <div class="card-header">
+        <h2>Immediate Quick Wins, KPIs &amp; Illustrative Targets</h2>
+        <span class="phase-tag">Filterable Matrix</span>
+      </div>
+      <div class="filter-pills" id="kpiPills">
+        <button class="pill active" data-cat="all" onclick="filterKPI('all', this)">All Focus Areas</button>
+        <button class="pill" data-cat="onboarding" onclick="filterKPI('onboarding', this)">Onboarding &amp; Mentorship</button>
+        <button class="pill" data-cat="training" onclick="filterKPI('training', this)">Interactive Training</button>
+        <button class="pill" data-cat="vbc" onclick="filterKPI('vbc', this)">VBC &amp; Documentation</button>
+        <button class="pill" data-cat="intake" onclick="filterKPI('intake', this)">Centralized Intake</button>
+        <button class="pill" data-cat="escalation" onclick="filterKPI('escalation', this)">Hospitalization Prevention</button>
+        <button class="pill" data-cat="culture" onclick="filterKPI('culture', this)">Coaching, Engagement &amp; Career Growth</button>
+      </div>
+      <div class="table-wrap">
+        <table id="kpiTable">
+          <thead>
+            <tr>
+              <th style="width:20%;">Core Focus Area</th>
+              <th style="width:32%;">Immediate Quick Win</th>
+              <th style="width:28%;">Success Metrics (KPIs)</th>
+              <th style="width:20%;">Baseline &rarr; Illustrative Target*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="onboarding">
+              <td><strong>Standardized Multi-State Onboarding &amp; Mentorship</strong></td>
+              <td>Launch 1-page Day-1 Quick Start Guide, 5-gate readiness checklist, and preceptor pairing rubric that develops emerging APP leaders.</td>
+              <td>Time-to-independent practice; 30/60/90-day new-hire confidence score; preceptor/leader pipeline growth across states.</td>
+              <td>Baseline TBD<br /><span class="target-pill">15–20% faster ramp &bull; 100% 5-Gate sign-off</span></td>
+            </tr>
+            <tr data-cat="training">
+              <td><strong>Interactive EMR &amp; CE Training</strong></td>
+              <td>Build clickable EMR workflow sims for top visit types and 3–5 min case-based micro-modules with IT (moving beyond static slides).</td>
+              <td>Module completion rates; hands-on EMR competency sign-off; APP training satisfaction score.</td>
+              <td>Baseline TBD<br /><span class="target-pill">&ge;95% completion &bull; &ge;4.5/5 CSAT</span></td>
+            </tr>
+            <tr data-cat="vbc">
+              <td><strong>VBC Documentation &amp; Templates</strong></td>
+              <td>Deploy immediate-deploy smart phrases and top 5 standardized VBC note templates co-built directly from field APP feedback.</td>
+              <td>Reduction in deficient/late notes; quality measure &amp; risk-capture accuracy; drop in after-hours charting.</td>
+              <td>Baseline TBD<br /><span class="target-pill">&lt;5% late (&gt;48h) &bull; &minus;20–30 min/day</span></td>
+            </tr>
+            <tr data-cat="intake">
+              <td><strong>Centralized Intake &amp; Patient Engagement</strong></td>
+              <td>Standardize intake-to-first-visit handoffs with Operations and Analytics to clear scheduling friction and streamline next-visit booking.</td>
+              <td>Speed to first visit; intake-to-visit conversion rate; next-visit scheduling adherence; patient experience score.</td>
+              <td>Baseline TBD<br /><span class="target-pill">Faster time-to-visit &bull; &uarr; conversion</span></td>
+            </tr>
+            <tr data-cat="escalation">
+              <td><strong>Hospitalization Prevention &amp; Escalations</strong></td>
+              <td>Standardize CMO-approved red-flag escalation pathways and mobile field reference cards to drive close monitoring, early intervention, and patient stability.</td>
+              <td>Adherence to escalation protocols; reduction in handoff rework; trend in avoidable ED visits and hospitalizations.</td>
+              <td>Baseline TBD<br /><span class="target-pill">&ge;90% adherence &bull; &darr; ED/hospital trend</span></td>
+            </tr>
+            <tr data-cat="culture">
+              <td><strong>Coaching, Engagement &amp; Career Growth</strong></td>
+              <td>Launch open-door office hours, a visible &ldquo;You Said, We Did&rdquo; tracker, and dashboard-informed coaching paired with peer recognition and career pathways.</td>
+              <td>APP engagement &amp; leadership-support score; dashboard KPI trend improvement; preceptor &amp; leader-pipeline growth.</td>
+              <td>Baseline TBD<br /><span class="target-pill">&ge;4.5/5 engagement &bull; &uarr; leader pipeline</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mockup-caption">*Illustrative benchmarks to be calibrated against Duo Health's actual Day-30 baseline data.</p>
+    </section>
+
+    <!-- ===================================================================
+         10. KEY RISKS & MITIGATION STRATEGY (FILTERABLE)
+    =================================================================== -->
+    <section id="risks" class="card">
+      <div class="card-header">
+        <h2>Key Risks &amp; Mitigation Strategy</h2>
+        <span class="phase-tag">Execution Guardrails</span>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterRisks('all', this)">All Risks</button>
+        <button class="pill" onclick="filterRisks('high', this)">High Impact</button>
+        <button class="pill" onclick="filterRisks('medium', this)">Medium Impact</button>
+        <button class="pill" onclick="filterRisks('low', this)">Low Impact</button>
+      </div>
+      <div class="table-wrap">
+        <table id="riskTable">
+          <thead>
+            <tr>
+              <th style="width:24%;">Anticipated Risk</th>
+              <th style="width:14%;">Impact</th>
+              <th style="width:62%;">Mitigation Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-impact="high">
+              <td><strong>Field APP Change Fatigue</strong></td>
+              <td><span class="impact-badge impact-high">HIGH</span></td>
+              <td>Co-design templates and micro-modules directly with frontline APPs; validate every rollout as a charting time-saver—backed by a visible &ldquo;You Said, We Did&rdquo; feedback loop—rather than extra clicks.</td>
+            </tr>
+            <tr data-impact="medium">
+              <td><strong>IT / EMR Build Bottlenecks</strong></td>
+              <td><span class="impact-badge impact-med">MEDIUM</span></td>
+              <td>Deploy zero-delay smart phrases and quick-start cards immediately; leverage existing LMS and lightweight authoring tools while batching EMR builds to the top 5 VBC templates first.</td>
+            </tr>
+            <tr data-impact="medium">
+              <td><strong>Multi-State Scope Variance</strong></td>
+              <td><span class="impact-badge impact-med">MEDIUM</span></td>
+              <td>Apply an 80/20 architecture: one standardized national core playbook (80%) paired with modular state-specific scope-of-practice addendums (20%), reviewed by CMO and Compliance.</td>
+            </tr>
+            <tr data-impact="medium">
+              <td><strong>Inconsistent Preceptor Execution</strong></td>
+              <td><span class="impact-badge impact-med">MEDIUM</span></td>
+              <td>Equip preceptors with a 1-page pairing rubric and the 5-Gate Readiness Tracker so &ldquo;independent practice&rdquo; holds the exact same clinical standard in every market.</td>
+            </tr>
+            <tr data-impact="low">
+              <td><strong>Initial Stakeholder Scheduling / Ramp Lag</strong></td>
+              <td><span class="impact-badge impact-low">LOW</span></td>
+              <td>Kick off parallel listening sessions and use existing read-only/reference materials so Day 1–30 momentum isn't blocked by calendar alignment or initial sandbox/LMS access delays.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         11. BEYOND DAY 90: DAYS 91-180 HORIZON
+    =================================================================== -->
+    <section id="horizon" class="card">
+      <div class="card-header">
+        <div>
+          <h2>Beyond Day 90: Days 91–180 Horizon</h2>
+          <p style="font-size:13px; color:var(--slate); margin-top:2px;">Scale Nationally, Automate Governance &amp; Build Internal Leadership Bench</p>
+        </div>
+        <span class="phase-tag">Click Cards to Expand</span>
+      </div>
+      <div class="horizon-grid">
+        <div class="horizon-card open" onclick="toggleHorizon(this)">
+          <div class="horizon-top">
+            <h3>1. Scale Nationally</h3>
+            <span class="ws-toggle-icon">Hide &minus;</span>
+          </div>
+          <p>Roll out pilot-tested VBC templates, escalation pathways, intake handoffs, and interactive modules systematically across all remaining Duo Health states.</p>
+          <div class="horizon-extra">
+            <strong>Days 91–180 Focus:</strong> Sequence state-by-state go-lives with Market Presidents, attaching each state's 20% scope-of-practice addendum cleanly before launch.
+          </div>
+        </div>
+        <div class="horizon-card" onclick="toggleHorizon(this)">
+          <div class="horizon-top">
+            <h3>2. Optimize &amp; Automate</h3>
+            <span class="ws-toggle-icon">Details +</span>
+          </div>
+          <p>Review quarterly chart-audit, intake-conversion, and ED-escalation trends with Analytics to retire outdated content, sharpen VBC smart phrases, and evolve field escalation cards toward an interactive mobile app algorithm.</p>
+          <div class="horizon-extra">
+            <strong>Days 91–180 Focus:</strong> Establish a lightweight quarterly playbook governance rhythm with CMO, Compliance, and IT so clinical tools stay accurate and up-to-date without heavy rework.
+          </div>
+        </div>
+        <div class="horizon-card" onclick="toggleHorizon(this)">
+          <div class="horizon-top">
+            <h3>3. Build Internal Champions</h3>
+            <span class="ws-toggle-icon">Details +</span>
+          </div>
+          <p>Train Market Preceptor Leads so onboarding, coaching, and peer chart reviews scale sustainably across regions without bottlenecking on a single leader.</p>
+          <div class="horizon-extra">
+            <strong>Days 91–180 Focus:</strong> Formalize the preceptor-to-lead career pathway with HR and Market Presidents, creating an internal succession bench as Duo Health expands.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         12. PROPOSAL DISCLAIMER
+    =================================================================== -->
+    <aside class="disclaimer-box" aria-label="Proposal Disclaimer">
+      <svg class="disclaimer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <p>
+        <strong>Proposal Disclaimer:</strong> This blueprint is a proposal outlining a suggested 90-day approach. The real plan would be shaped by executive priorities, clinical governance, internal constraints, IT capacity, and formal leadership approval.
+      </p>
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      90-Day Sr. APP Lead Transformation Blueprint for Duo Health
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE LOGIC
+  ===================================================================== -->
+  <script>
+    const milestones = [
+      '<strong>Day 14 — Access &amp; Alignment:</strong> Initiate EMR sandbox/LMS access; complete listening sessions with Market Presidents, IT, Analytics, Intake, and frontline APPs; align on top executive guardrails.',
+      '<strong>Day 30 — Baseline Diagnostic Readout:</strong> Deliver a unified current-state assessment covering frontline APP friction, VBC documentation root causes, intake-to-first-visit bottlenecks, and IT/LMS build feasibility.',
+      '<strong>Day 45 — Validated Clinical Toolkit:</strong> Immediate-deploy smart phrases, sandbox-validated top 5 VBC templates/smart phrases (co-designed with CMO and APPs), CMO-reviewed escalation pathways, and a 1-page Day-1 Quick Start Guide.',
+      '<strong>Day 60 — Controlled Cohort Pilot:</strong> Launch controlled cohort pilot (Florida or incoming class) equipped with the 5-Gate Readiness Tracker, interactive EMR sims, and standardized intake handoffs.',
+      '<strong>Day 75 — Mid-Pilot Coaching &amp; Calibration:</strong> Conduct weekly chart audits and 1:1 dashboard-informed coaching huddles; resolve early workflow friction and log frontline improvements in the &ldquo;You Said, We Did&rdquo; tracker.',
+      '<strong>Day 90 — Enterprise Scale-Up Blueprint:</strong> Deliver the Pilot Readiness Report, ongoing coaching/recognition cadence, finalized &ldquo;You Said, We Did&rdquo; tracker, and National Scale-Up Plan for Days 91–180.'
+    ];
+
+    const pathwaySteps = [
+      '<strong>1. Early Trigger:</strong> Field APP identifies early fluid-overload red flags during a home visit (e.g., &ge;3–4 lb weight gain in 48h, mild dyspnea, or new pitting edema) with stable vitals.',
+      '<strong>2. Care-Team Sync:</strong> Same-day structured handoff to the collaborating nephrologist and RN Care Navigator using Duo’s uniform escalation protocol—eliminating phone-tag and ambiguity.',
+      '<strong>3. Stabilize at Home:</strong> Protocol-guided plan adjustment coordinated with medical leadership and a 24–48 hour RN follow-up check scheduled to confirm symptom resolution at home.'
+    ];
+
+    const phasesData = [
+      {
+        id: 'phase1',
+        title: 'Phase 1: Step Into the APPs’ Shoes — Listen, Shadow & Diagnose',
+        tag: 'Days 1–30',
+        items: [
+          {
+            title: 'Frontline Voice & Workflow',
+            shortDesc: 'Structured 1:1 listening sessions and field ride-alongs with tenured and newly hired APPs, Market Presidents, collaborating nephrologists, and operational leads.',
+            actions: [
+              'Shadow home visits to observe real-time EMR friction, home care workflows, and informal institutional knowledge.',
+              'Invite candid, non-punitive feedback.',
+              'Prioritize top 5 frontline pain points to anchor Phase 2 quick wins.'
+            ],
+            partners: ['Field APPs', 'Market Presidents', 'Nephrologists & Care Team', 'Operational Leads'],
+            output: 'Frontline Friction & Voice-of-the-APP Diagnostic Summary',
+            aiTip: 'Use Duo-approved, HIPAA-compliant tools on de-identified listening-session notes to rapidly cluster recurring multi-state friction points.'
+          },
+          {
+            title: 'Centralized Intake & Analytics Dashboard Review',
+            shortDesc: 'Shadow the intake-to-first-visit handoff and review performance dashboards.',
+            actions: [
+              'Observe centralized intake workflows to pinpoint friction affecting speed to first visit and patient experience.',
+              'Review existing performance, engagement, and next-visit scheduling dashboards.',
+              'Design and validate cleaner intake-to-APP handoffs to reduce drop-off and scheduling rework.'
+            ],
+            partners: ['Centralized Intake Team', 'Analytics', 'Clinical Operations'],
+            output: 'Standardized Intake-to-APP Handoff Workflow & Dashboard Alignment Plan.',
+            aiTip: 'Use Duo-approved, HIPAA-compliant AI to analyze de-identified intake handoff notes and scheduling delay logs—pinpointing recurring drop-off drivers to build into the pilot workflow.'
+          },
+          {
+            title: 'Value-Based Care (VBC) Documentation Baseline',
+            shortDesc: 'Constructive baseline chart audit separating documentation gaps into template, training, or workflow root causes.',
+            actions: [
+              'Review a targeted baseline sample of charts across states for recurring VBC/compliance gaps.',
+              'Categorize root causes into (1) EMR template limits, (2) coding/VBC clarity gaps, or (3) visit-time bottlenecks.',
+              'Align findings with medical, compliance, and reimbursement leads before scaling fixes.'
+            ],
+            partners: ['CMO / Medical Leadership', 'Compliance & Coding', 'Field APPs'],
+            output: 'VBC Documentation Root-Cause Matrix & Priority Template List.',
+            aiTip: 'Leverage Duo-approved, HIPAA-compliant AI tools to draft standardized, compliant audit rubrics and quick-reference CKD/ESRD coding checklists tailored to Duo Health visit types.'
+          },
+          {
+            title: 'Escalation & Tech Infrastructure',
+            shortDesc: 'Review avoidable hospitalizations alongside IT and LMS capabilities so clinical workflows and interactive training scale cleanly.',
+            actions: [
+              'Partner with clinical leadership and care navigators to review recent ED visits and avoidable hospitalizations.',
+              'Audit current LMS capabilities, mobile accessibility, and EMR sandbox availability with IT.',
+              'Identify low-maintenance authoring tools so clinical updates do not create heavy ongoing IT tickets.'
+            ],
+            partners: ['IT & LMS Team', 'Collaborating Nephrologists', 'RN Care Navigators'],
+            output: 'Escalation Gap Brief & Low-Burden Interactive Tech Plan',
+            aiTip: 'Convert de-identified escalation patterns into clinical decision trees and draft clean module storyboards upfront to cut IT build cycles.'
+          }
+        ]
+      },
+      {
+        id: 'phase2',
+        title: 'Phase 2: Co-Build Playbook, Workflows & Interactive Training',
+        tag: 'Days 31–60',
+        items: [
+          {
+            title: 'Standardized Multi-State Onboarding & Emerging Leader Track',
+            shortDesc: 'National onboarding curriculum (80/20 model) pairing core standards with state-specific addendums and a preceptor leadership track.',
+            actions: [
+              'Build a 1-page Day-1 Quick Start Guide and Week 1–12 clinical milestone roadmap with 5-gate readiness sign-offs.',
+              'Attach modular state-specific addendums for local scope-of-practice and regulatory rules (with CMO clinical SOP sign-off).',
+              'Structure preceptor pairing as a development track for emerging APP leaders.'
+            ],
+            partners: ['CMO / Medical Directors', 'Field Preceptors', 'Market Presidents', 'Compliance'],
+            output: 'Multi-State APP Onboarding Playbook & Preceptor Leadership Toolkit',
+            aiTip: 'Rapidly draft clean SOPs, state addendum templates, and role-based checklists in Duo-approved tools for clinical leadership review.'
+          },
+          {
+            title: 'Interactive Training Modules (Moving Beyond Static Slides)',
+            shortDesc: 'Pair core onboarding materials with 3-to-5-minute clickable EMR walkthroughs and case-based clinical scenarios.',
+            actions: [
+              'Build clickable simulated EMR walkthroughs for top visit types.',
+              'Create short, case-based clinical escalation micro-modules APPs can complete between visits.',
+              'Host modules in Duo’s existing LMS with streamlined completion tracking.'
+            ],
+            partners: ['IT & LMS Team', 'Analytics', 'Field APPs'],
+            output: 'Interactive EMR Walkthroughs & Case-Based Micro-Modules',
+            aiTip: 'Generate branching clinical case scenarios and micro-quiz banks using Duo-approved AI to plug directly into lightweight authoring tools.'
+          },
+          {
+            title: 'VBC Templates & Documentation Standards',
+            shortDesc: 'Co-design standardized EMR note templates and smart phrases that protect provider time and strengthen compliance.',
+            actions: [
+              'Co-build immediate-deploy smart phrases and top 5 standardized VBC note templates with frontline APPs.',
+              'Embed clear prompts for compliance and appropriate reimbursement capture.',
+              'Test templates in sandbox to ensure they reduce after-hours charting.'
+            ],
+            partners: ['Field APPs', 'IT / EMR Team', 'Compliance & Reimbursement'],
+            output: 'Top 5 Standardized VBC Note Templates & Smart-Phrase Library',
+            aiTip: 'Draft structured note-template language and smart-phrase options from clinical guidelines in Duo-approved tools for APP and medical leadership review.'
+          },
+          {
+            title: 'Escalation & Intake Handoffs',
+            shortDesc: 'Standardize red-flag escalation pathways and uniform intake-to-care handoffs.',
+            actions: [
+              'Co-develop and publish clear clinical red-flag thresholds and step-by-step escalation pathways (CMO approved) across APPs, RNs, care navigators, and nephrologists.',
+              'Tighten centralized intake-to-APP handoff and next-visit scheduling workflows to improve speed to first visit.',
+              'Distribute 1-page quick-reference escalation and handoff cards for mobile field use - designed to evolve into an interactive mobile app algorithm in future phases.'
+            ],
+            partners: ['CMO', 'Collaborating Nephrologists', 'APPs', 'Centralized Intake', 'RN Care Team'],
+            output: 'Clinically Governed Escalation Policy & Intake Handoff Guide (Mobile Algorithm Blueprint)',
+            aiTip: 'Format approved clinical escalation and handoff policies into scannable 1-page field cards and structured decision-tree logic ready for future mobile app integration.'
+          }
+        ]
+      },
+      {
+        id: 'phase3',
+        title: 'Phase 3: Pilot, Coach & Refine — Validate Impact & Prepare for National Scale',
+        tag: 'Days 61–90',
+        items: [
+          {
+            title: 'Controlled Cohort Pilot & Cross-Functional Scale',
+            shortDesc: 'Pilot the standardized onboarding program, EMR templates, and interactive modules with a designated cohort before scaling nationally.',
+            actions: [
+              'Launch controlled pilot with a designated cohort (such as Florida or an incoming multi-state class).',
+              'Partner with Operations, IT, and Analytics to track ramp speed, template usability, and intake-to-visit conversion at Days 15, 30, and 60.',
+              'Refine rough edges before scaling across all markets.'
+            ],
+            partners: ['Pilot APP Cohort', 'Market Leadership', 'Operations, IT & Analytics'],
+            output: 'Pilot Readiness Report & National Scale-Up Plan',
+            aiTip: 'Analyze de-identified pilot feedback and quiz-miss trends in Duo-approved tools to rapidly pinpoint exact modules or templates needing refinement.'
+          },
+          {
+            title: 'Dashboard-Informed Coaching, Recognition & HR Alignment',
+            shortDesc: 'Translate dashboard trends into supportive coaching, provider recognition, career development, and collaborative improvement plans.',
+            actions: [
+              'Establish a cadence of supportive field ride-alongs, non-punitive peer chart audits, and bi-weekly open-door office hours.',
+              'Translate performance and engagement dashboard trends into actionable coaching and visible provider recognition.',
+              'Support career pathways for high-performing APPs and partner with leadership and HR on structured improvement plans where needed.',
+              'Maintain a visible "You Said, We Did" tracker.'
+            ],
+            partners: ['Field APPs', 'Market Presidents', 'Analytics & HR'],
+            output: 'Performance Coaching Cadence, Recognition Rhythm & "You Said, We Did" Tracker',
+            aiTip: 'Convert recurring office-hour questions into searchable 1-page micro-FAQs and job aids for instant field reference using Duo-approved tools.'
+          }
+        ]
+      }
+    ];
+
+    function showMilestone(idx, btn) {
+      document.querySelectorAll('.milestone-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('milestoneDetail').innerHTML = milestones[idx];
+    }
+
+    function jumpToPhase(phaseId) {
+      document.querySelectorAll('.tl-phase-btn').forEach(b => b.classList.remove('active'));
+      const tlBtn = document.getElementById('tl-' + phaseId);
+      if (tlBtn) tlBtn.classList.add('active');
+
+      const tabBtn = document.getElementById('tab-' + phaseId);
+      renderPhases(phaseId, tabBtn);
+      document.getElementById('plan-90').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateEnablers() {
+      const boxes = document.querySelectorAll('.enabler-chk');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      document.getElementById('enablerCount').textContent = `${checked} of ${boxes.length} aligned`;
+    }
+
+    function buildPhaseHTML(phase) {
+      const cardsHTML = phase.items.map((item) => `
+        <div class="ws-card">
+          <div class="ws-header" onclick="toggleCard(this)">
+            <div>
+              <h3>${item.title}</h3>
+              <p class="ws-short">${item.shortDesc}</p>
+            </div>
+            <span class="ws-toggle-icon">Details +</span>
+          </div>
+          <div class="ws-details">
+            <strong>Key Actions:</strong>
+            <ul>${item.actions.map(a => `<li>${a}</li>`).join('')}</ul>
+            <strong>Key Partners:</strong>
+            <div class="partner-chips">${item.partners.map(p => `<span class="chip">${p}</span>`).join('')}</div>
+            <div class="output-box"><strong>Deliverable:</strong> ${item.output}</div>
+            <div class="ai-callout"><strong>AI Accelerator:</strong> ${item.aiTip}</div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <section class="card">
+          <div class="card-header">
+            <h2>${phase.title}</h2>
+            <span class="phase-tag">${phase.tag}</span>
+          </div>
+          <p class="hint-text">Click any card below to expand or collapse key actions, partners, deliverables, and AI accelerators.</p>
+          <div class="workstream-grid">${cardsHTML}</div>
+        </section>
+      `;
+    }
+
+    function renderPhases(selection, btn) {
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.querySelectorAll('.tl-phase-btn').forEach(b => b.classList.remove('active'));
+      const tlBtn = document.getElementById('tl-' + selection);
+      if (tlBtn) tlBtn.classList.add('active');
+
+      const container = document.getElementById('phaseContainer');
+      const toRender = selection === 'all' ? phasesData : phasesData.filter(p => p.id === selection);
+      container.innerHTML = toRender.map(buildPhaseHTML).join('');
+    }
+
+    function toggleCard(headerEl) {
+      const card = headerEl.closest('.ws-card');
+      const isOpen = card.classList.toggle('open');
+      headerEl.querySelector('.ws-toggle-icon').textContent = isOpen ? 'Hide −' : 'Details +';
+    }
+
+    function toggleAllCards(openState) {
+      document.querySelectorAll('#phaseContainer .ws-card').forEach(card => {
+        card.classList.toggle('open', openState);
+        const icon = card.querySelector('.ws-toggle-icon');
+        if (icon) icon.textContent = openState ? 'Hide −' : 'Details +';
+      });
+    }
+
+    function toggleAI(checkbox) {
+      document.body.classList.toggle('show-ai', checkbox.checked);
+    }
+
+    function selectArch(type) {
+      const coreBtn = document.getElementById('arch-core');
+      const modBtn = document.getElementById('arch-mod');
+      const coreArc = document.getElementById('donut-core');
+      const modArc = document.getElementById('donut-mod');
+      const centerPct = document.getElementById('donut-pct');
+      const centerSub = document.getElementById('donut-sub');
+
+      const isCore = type === 'core';
+      coreBtn.classList.toggle('active-core', isCore);
+      modBtn.classList.toggle('active-mod', !isCore);
+
+      if (isCore) {
+        coreArc.setAttribute('stroke-width', '24');
+        coreArc.setAttribute('opacity', '1');
+        modArc.setAttribute('stroke-width', '18');
+        modArc.setAttribute('opacity', '0.4');
+        centerPct.textContent = '80%';
+        centerPct.setAttribute('fill', '#121617');
+        centerSub.textContent = 'National Core';
+      } else {
+        coreArc.setAttribute('stroke-width', '18');
+        coreArc.setAttribute('opacity', '0.4');
+        modArc.setAttribute('stroke-width', '24');
+        modArc.setAttribute('opacity', '1');
+        centerPct.textContent = '20%';
+        centerPct.setAttribute('fill', '#008E89');
+        centerSub.textContent = 'State Addendum';
+      }
+    }
+
+    function selectStep(idx, btn) {
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('pathwayDetail').innerHTML = pathwaySteps[idx];
+    }
+
+    function updateProgress() {
+      const boxes = document.querySelectorAll('.gate-chk');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${checked} of ${boxes.length} Complete (${pct}%)`;
+    }
+
+    function checkScenario(btn, isCorrect, message) {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+      btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+      const fb = document.getElementById('scenarioFeedback');
+      fb.textContent = message;
+      fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'review');
+    }
+
+    function filterKPI(category, pill) {
+      document.querySelectorAll('#kpiPills .pill').forEach(p => p.classList.remove('active'));
+      if (pill) pill.classList.add('active');
+      document.querySelectorAll('#kpiTable tbody tr').forEach(row => {
+        row.style.display = (category === 'all' || row.dataset.cat === category) ? '' : 'none';
+      });
+    }
+
+    function jumpToKPI(category) {
+      const pill = document.querySelector(`#kpiPills .pill[data-cat="${category}"]`);
+      filterKPI(category, pill);
+      document.getElementById('kpi-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterRisks(impact, pill) {
+      pill.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      document.querySelectorAll('#riskTable tbody tr').forEach(row => {
+        row.style.display = (impact === 'all' || row.dataset.impact === impact) ? '' : 'none';
+      });
+    }
+
+    function toggleHorizon(card) {
+      const isOpen = card.classList.toggle('open');
+      card.querySelector('.ws-toggle-icon').textContent = isOpen ? 'Hide −' : 'Details +';
+    }
+
+    // Initialize default Phase 1 view
+    renderPhases('phase1', document.getElementById('tab-phase1'));
+  </script>
+</body>
+</html>
